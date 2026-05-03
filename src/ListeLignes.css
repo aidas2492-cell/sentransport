@@ -1,0 +1,17 @@
+.liste-lignes {
+  padding: 0 16px;
+}
+
+.liste-titre {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.liste-description {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ecf0f1;
+  padding-bottom: 8px;
+}
