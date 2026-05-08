@@ -20,3 +20,25 @@
     padding: 12px;
   }
 }
+.ligne-bus-active {
+  border-left: 4px solid #e67e22;
+  background-color: #fef9f3;
+}
+
+.ligne-bus-active .ligne-numero {
+  background-color: #e67e22;
+}
+@media (max-width: 600px) {
+  .contenu {
+    padding: 12px;
+  }
+  .ligne-bus {
+    padding: 10px 12px;
+  }
+  .ligne-numero {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    margin-right: 12px;
+  }
+}
