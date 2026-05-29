@@ -10,10 +10,10 @@
   {
     "id": 2,
     "numero": "7",
-    "depart": "Guediwaye",
+    "depart": "Guediawaye",
     "arrivee": "Place Obe",
     "arrets": 18,
-    "listeArrets": ["Guediwaye", "Pikine", "Thiaroye", "Keur Massar", "Grand Yoff", "Parcelles", "Liberte 6", "Place Obe"]
+    "listeArrets": ["Guediawaye", "Pikine", "Thiaroye", "Keur Massar", "Grand Yoff", "Parcelles", "Liberte 6", "Place Obe"]
   },
   {
     "id": 3,

@@ -12,7 +12,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
 });
 
-// Calculer la distance entre 2 points GPS (km)
+// Calculer la distance entre 2 points GPS (formule de Haversine)
 function calculerDistance(lat1, lon1, lat2, lon2) {
   const R = 6371; // rayon de la Terre en km
   const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -36,7 +36,7 @@ function Carte() {
     fetch("http://localhost:5000/arrets")
       .then(r => r.json())
       .then(data => setArrets(data))
-      .catch(err => console.error("Erreur arrets:", err));
+      .catch(err => console.error("Erreur chargement arrêts:", err));
   }, []);
 
   // Géolocalisation
@@ -49,7 +49,7 @@ function Carte() {
             pos.coords.longitude
           ]);
         },
-        () => console.log("Geolocation refusee")
+        err => console.log("Géolocalisation refusée ou indisponible", err)
       );
     }
   }, []);
@@ -59,14 +59,14 @@ function Carte() {
     if (positionUtilisateur && arrets.length > 0) {
       let proche = null;
       let dMin = Infinity;
-      arrets.forEach(a => {
+      arrets.forEach(arret => {
         const d = calculerDistance(
           positionUtilisateur[0], positionUtilisateur[1],
-          a.lat, a.lon
+          arret.lat, arret.lon
         );
         if (d < dMin) {
           dMin = d;
-          proche = { ...a, distance: d };
+          proche = { ...arret, distance: d };
         }
       });
       setArretProche(proche);
@@ -75,28 +75,28 @@ function Carte() {
 
   return (
     <div className="carte-container">
-      <h2 className="carte-titre">Carte des arrêts</h2>
+      <h2 className="carte-titre">🗺️ Carte des arrêts de bus</h2>
       {arretProche && (
         <p className="arret-proche">
-          Arrêt le plus proche : <strong>{arretProche.nom}</strong> ({arretProche.distance.toFixed(1)} km)
+          📍 Arrêt le plus proche : <strong>{arretProche.nom}</strong> ({arretProche.distance.toFixed(2)} km)
         </p>
       )}
       <MapContainer center={DAKAR} zoom={13} className="carte">
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution="&copy; OpenStreetMap"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         />
-        {arrets.map(a => (
-          <Marker key={a.id} position={[a.lat, a.lon]}>
+        {arrets.map(arret => (
+          <Marker key={arret.id} position={[arret.lat, arret.lon]}>
             <Popup>
-              <strong>{a.nom}</strong><br />
-              Lignes : {a.lignes.join(", ")}
+              <strong>{arret.nom}</strong><br />
+              Lignes : {arret.lignes.join(", ")}
             </Popup>
           </Marker>
         ))}
         {positionUtilisateur && (
           <Marker position={positionUtilisateur}>
-            <Popup>Vous êtes ici</Popup>
+            <Popup>📍 Vous êtes ici</Popup>
           </Marker>
         )}
       </MapContainer>

@@ -1,14 +1,12 @@
-import './Recherche.css';
-
 function Recherche({ valeur, onChange }) {
   return (
     <div className="recherche">
       <input
         type="text"
-        className="recherche-input"
-        placeholder="Rechercher une ligne (depart, arrivee)..."
+        placeholder="🔍 Rechercher une ligne (départ, arrivée ou numéro)..."
         value={valeur}
-        onChange={e => onChange(e.target.value)}
+        onChange={(e) => onChange(e.target.value)}
+        className="recherche-input"
       />
     </div>
   );

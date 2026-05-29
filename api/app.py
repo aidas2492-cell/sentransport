@@ -5,7 +5,7 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app)
 
-# Charger les données depuis les fichiers JSON
+# Charger les données
 with open("lignes_ddd.json", "r") as f:
     lignes = json.load(f)
 
@@ -32,14 +32,13 @@ def get_ligne(ligne_id):
 
 @app.route("/arrets")
 def get_arrets():
-    return jsonify(arrets)  # ← UN SEUL endpoint /arrets qui renvoie le fichier JSON
+    return jsonify(arrets)
 
 @app.route("/stats")
 def get_stats():
     total_lignes = len(lignes)
     total_arrets = sum(ligne.get("arrets", 0) for ligne in lignes)
     
-    # Ligne avec le plus d'arrêts
     ligne_max = max(lignes, key=lambda l: l.get("arrets", 0))
     
     return jsonify({
